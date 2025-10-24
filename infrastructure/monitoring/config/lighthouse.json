@@ -1,0 +1,157 @@
+{
+  "extends": "lighthouse:default",
+  "settings": {
+    "onlyCategories": [
+      "performance",
+      "accessibility",
+      "best-practices",
+      "seo"
+    ],
+    "skipAudits": [
+      "uses-http2",
+      "uses-long-cache-ttl"
+    ],
+    "throttlingMethod": "devtools",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "cpuSlowdownMultiplier": 1,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0
+    },
+    "screenEmulation": {
+      "mobile": false,
+      "width": 1350,
+      "height": 940,
+      "deviceScaleFactor": 1,
+      "disabled": false
+    },
+    "emulatedFormFactor": "desktop",
+    "locale": "en-US",
+    "maxWaitForFcp": 15000,
+    "maxWaitForLoad": 35000,
+    "formFactor": "desktop",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "cpuSlowdownMultiplier": 1
+    }
+  },
+  "audits": [
+    {
+      "path": "audits/performance/first-contentful-paint",
+      "options": {
+        "scorePODR": 2000,
+        "scoreMedian": 3000
+      }
+    },
+    {
+      "path": "audits/performance/largest-contentful-paint",
+      "options": {
+        "scorePODR": 2500,
+        "scoreMedian": 4000
+      }
+    },
+    {
+      "path": "audits/performance/cumulative-layout-shift",
+      "options": {
+        "scorePODR": 0.1,
+        "scoreMedian": 0.25
+      }
+    },
+    {
+      "path": "audits/performance/speed-index",
+      "options": {
+        "scorePODR": 3400,
+        "scoreMedian": 5800
+      }
+    }
+  ],
+  "categories": {
+    "performance": {
+      "title": "Performance",
+      "description": "How fast the page loads and responds to user interactions",
+      "auditRefs": [
+        {
+          "id": "first-contentful-paint",
+          "weight": 10
+        },
+        {
+          "id": "largest-contentful-paint",
+          "weight": 25
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "weight": 25
+        },
+        {
+          "id": "speed-index",
+          "weight": 10
+        },
+        {
+          "id": "total-blocking-time",
+          "weight": 30
+        }
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "description": "How accessible the page is to users with disabilities",
+      "auditRefs": [
+        {
+          "id": "color-contrast",
+          "weight": 1
+        },
+        {
+          "id": "image-alt",
+          "weight": 1
+        },
+        {
+          "id": "label",
+          "weight": 1
+        },
+        {
+          "id": "link-name",
+          "weight": 1
+        }
+      ]
+    },
+    "best-practices": {
+      "title": "Best Practices",
+      "description": "Follows web development best practices",
+      "auditRefs": [
+        {
+          "id": "uses-https",
+          "weight": 1
+        },
+        {
+          "id": "is-on-https",
+          "weight": 1
+        },
+        {
+          "id": "no-vulnerable-libraries",
+          "weight": 1
+        }
+      ]
+    },
+    "seo": {
+      "title": "SEO",
+      "description": "Search engine optimization",
+      "auditRefs": [
+        {
+          "id": "meta-description",
+          "weight": 1
+        },
+        {
+          "id": "document-title",
+          "weight": 1
+        },
+        {
+          "id": "link-text",
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

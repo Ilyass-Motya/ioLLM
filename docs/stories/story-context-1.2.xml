@@ -1,0 +1,135 @@
+<story-context id="bmad/bmm/workflows/4-implementation/story-context/template" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.2</storyId>
+    <title>Core Database Schema</title>
+    <status>Draft</status>
+    <generatedAt>2025-01-27</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/stories/story-1.2.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>the database schema implemented</iWant>
+    <soThat>the application can store and retrieve data efficiently</soThat>
+    <tasks>Task 1: Implement SQLite schema (AC: #1), Task 2: Configure LanceDB for vectors (AC: #2), Task 3: Implement migration system (AC: #3), Task 4: Optimize database performance (AC: #4), Task 5: Document backup procedures (AC: #5)</tasks>
+  </story>
+
+  <acceptanceCriteria>1. SQLite database schema is created with all required tables, 2. LanceDB vector database is configured for embeddings, 3. Database migrations are implemented, 4. Connection pooling and performance optimization is in place, 5. Database backup and recovery procedures are documented</acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <artifact>
+        <path>docs/PRD-ioLLM.md</path>
+        <title>ioLLM Product Requirements Document</title>
+        <section>Database Schema</section>
+        <snippet>Complete SQLite schema with users, workspaces, conversations, messages, personas, knowledge_stacks, documents, mcp_servers, plugins, settings, and api_keys tables. Includes LanceDB schema for document embeddings with 1536 dimensions.</snippet>
+      </artifact>
+      <artifact>
+        <path>docs/architecture.md</path>
+        <title>ioLLM Architecture Document</title>
+        <section>Data Architecture</section>
+        <snippet>Database service architecture with SQLite for relational data and LanceDB for vector embeddings. Service-oriented architecture with connection pooling and performance optimization.</snippet>
+      </artifact>
+      <artifact>
+        <path>docs/epics.md</path>
+        <title>ioLLM Epic Breakdown</title>
+        <section>Epic 1: Foundation & Core Platform</section>
+        <snippet>Story 1.2: Core Database Schema - Implement database schema for efficient data storage and retrieval with SQLite tables, LanceDB configuration, migrations, connection pooling, and backup procedures.</snippet>
+      </artifact>
+    </docs>
+    <code>
+      <artifact>
+        <path>services/database/sqlite/connection.ts</path>
+        <kind>service</kind>
+        <symbol>SQLiteConnection</symbol>
+        <lines>1-50</lines>
+        <reason>SQLite database connection service - needs implementation for database schema story</reason>
+      </artifact>
+      <artifact>
+        <path>services/database/lancedb/connection.ts</path>
+        <kind>service</kind>
+        <symbol>LanceDBConnection</symbol>
+        <lines>1-50</lines>
+        <reason>LanceDB vector database connection - needs implementation for embeddings</reason>
+      </artifact>
+      <artifact>
+        <path>services/database/migrations/runner.ts</path>
+        <kind>service</kind>
+        <symbol>MigrationRunner</symbol>
+        <lines>1-100</lines>
+        <reason>Database migration system - needs implementation for schema versioning</reason>
+      </artifact>
+      <artifact>
+        <path>services/database/models/workspace.ts</path>
+        <kind>model</kind>
+        <symbol>Workspace</symbol>
+        <lines>1-50</lines>
+        <reason>Workspace data model - needs implementation for workspace table schema</reason>
+      </artifact>
+      <artifact>
+        <path>services/database/models/persona.ts</path>
+        <kind>model</kind>
+        <symbol>Persona</symbol>
+        <lines>1-50</lines>
+        <reason>Persona data model - needs implementation for persona table schema</reason>
+      </artifact>
+      <artifact>
+        <path>services/database/models/message.ts</path>
+        <kind>model</kind>
+        <symbol>Message</symbol>
+        <lines>1-50</lines>
+        <reason>Message data model - needs implementation for messages table schema</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem>node</ecosystem>
+      <packages>
+        <package>better-sqlite3</package>
+        <package>vectordb</package>
+        <package>@types/better-sqlite3</package>
+        <package>lancedb</package>
+      </packages>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint>Service-oriented architecture with database abstraction layer</constraint>
+    <constraint>Connection pooling required for performance optimization</constraint>
+    <constraint>Migration system with versioning and rollback capabilities</constraint>
+    <constraint>TypeScript type safety across all database operations</constraint>
+    <constraint>Unit tests for database operations, integration tests for migrations</constraint>
+  </constraints>
+  <interfaces>
+    <interface>
+      <name>SQLiteConnection</name>
+      <kind>class</kind>
+      <signature>class SQLiteConnection { connect(): Promise&lt;Database&gt;; query(sql: string, params?: any[]): Promise&lt;any[]&gt;; }</signature>
+      <path>services/database/sqlite/connection.ts</path>
+    </interface>
+    <interface>
+      <name>LanceDBConnection</name>
+      <kind>class</kind>
+      <signature>class LanceDBConnection { connect(): Promise&lt;LanceDB&gt;; createTable(name: string, schema: Schema): Promise&lt;Table&gt;; }</signature>
+      <path>services/database/lancedb/connection.ts</path>
+    </interface>
+    <interface>
+      <name>MigrationRunner</name>
+      <kind>class</kind>
+      <signature>class MigrationRunner { runMigrations(): Promise&lt;void&gt;; rollback(version: string): Promise&lt;void&gt;; }</signature>
+      <path>services/database/migrations/runner.ts</path>
+    </interface>
+  </interfaces>
+  <tests>
+    <standards>Unit tests for database operations using Vitest, integration tests for migrations, performance tests for query optimization. Testing frameworks include Vitest for unit tests, Playwright for E2E tests, and automated CI/CD testing.</standards>
+    <locations>tests/unit/database/, tests/integration/database/, services/database/</locations>
+    <ideas>
+      <test ac="1">Test SQLite schema creation with all required tables</test>
+      <test ac="2">Test LanceDB connection and embedding storage</test>
+      <test ac="3">Test migration system with versioning and rollback</test>
+      <test ac="4">Test connection pooling and performance optimization</test>
+      <test ac="5">Test backup and recovery procedures</test>
+    </ideas>
+  </tests>
+</story-context>

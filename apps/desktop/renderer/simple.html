@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ioLLM Desktop</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .status {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🤖 ioLLM</h1>
+    <p>AI chat application with advanced features</p>
+    <div class="status">
+      <h3>Desktop App Status</h3>
+      <p>✅ Electron app is running successfully!</p>
+      <p>✅ Renderer process is working</p>
+      <p>✅ IPC communication is ready</p>
+    </div>
+  </div>
+
+  <script>
+    // Test Electron API
+    if (window.electronAPI) {
+      console.log('Electron API is available');
+      window.electronAPI.getVersion().then(version => {
+        console.log('App version:', version);
+      });
+    } else {
+      console.log('Electron API not available');
+    }
+  </script>
+</body>
+
+</html>

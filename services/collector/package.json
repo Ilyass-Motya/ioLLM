@@ -1,0 +1,19 @@
+{
+  "name": "@iollm/collector",
+  "version": "1.0.0",
+  "description": "ioLLM Data Collector Service",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@iollm/types": "file:../../packages/types",
+    "@iollm/core": "file:../../packages/core"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

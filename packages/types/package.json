@@ -1,0 +1,15 @@
+{
+  "name": "@iollm/types",
+  "version": "1.0.0",
+  "description": "ioLLM Type Definitions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

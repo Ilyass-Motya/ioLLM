@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'features/*'
+  - 'services/*'
+  - 'infrastructure/*'
+  - 'embed'
+  - 'browser-extension'
+  - 'packages/sdk/typescript'
+  - 'packages/sdk/python'
+  - 'packages/sdk/docs'

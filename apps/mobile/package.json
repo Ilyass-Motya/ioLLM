@@ -1,0 +1,25 @@
+{
+  "name": "@iollm/mobile",
+  "version": "1.0.0",
+  "description": "ioLLM Mobile Application",
+  "main": "index.js",
+  "scripts": {
+    "dev": "expo start",
+    "build": "expo export",
+    "build:android": "expo build:android",
+    "build:ios": "expo build:ios",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "expo": "~50.0.0",
+    "react": "18.2.0",
+    "react-native": "0.73.0",
+    "@iollm/ui": "file:../../packages/ui",
+    "@iollm/core": "file:../../packages/core",
+    "@iollm/types": "file:../../packages/types"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.0.0"
+  }
+}

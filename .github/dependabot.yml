@@ -1,0 +1,60 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "iollm-team"
+    assignees:
+      - "iollm-team"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      eslint:
+        patterns:
+          - "@typescript-eslint/*"
+          - "eslint*"
+      prettier:
+        patterns:
+          - "prettier*"
+      turbo:
+        patterns:
+          - "turbo*"
+
+  - package-ecosystem: "pip"
+    directory: "/packages/sdk/python"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "iollm-team"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      ml-deps:
+        patterns:
+          - "torch*"
+          - "transformers*"
+          - "numpy*"
+          - "pandas*"
+
+  - package-ecosystem: "pip"
+    directory: "/services/python-runtime"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "iollm-team"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
